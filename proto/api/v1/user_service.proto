@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package boilerplate.api.v1;
+
+option go_package = "boilerplate/proto/gen/api/v1;apiv1pb";
+
+import "api/v1/common.proto";
+import "google/api/annotations.proto";
+service UserService {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {get: "/api/v1/users"};
+  }
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {get: "/api/v1/users/{id}"};
+  }
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {post: "/api/v1/users" body: "*"};
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {patch: "/api/v1/users/{id}" body: "*"};
+  }
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse) {
+    option (google.api.http) = {delete: "/api/v1/users/{id}"};
+  }
+}
+message User { int64 id = 1; string email = 2; string username = 3; UserStatus status = 4; int64 created_ts = 5; int64 updated_ts = 6; }
+message ListUsersRequest { int32 page = 1; int32 limit = 2; }
+message ListUsersResponse { repeated User data = 1; Metadata meta = 2; }
+message GetUserRequest { int64 id = 1; }
+message GetUserResponse { User user = 1; }
+message CreateUserRequest { string email = 1; string password = 2; string username = 3; }
+message CreateUserResponse { User user = 1; }
+message UpdateUserRequest { int64 id = 1; string username = 2; UserStatus status = 3; }
+message UpdateUserResponse { User user = 1; }
+message DeleteUserRequest { int64 id = 1; }
+message DeleteUserResponse {}

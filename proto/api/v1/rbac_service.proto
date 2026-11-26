@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package boilerplate.api.v1;
+
+option go_package = "boilerplate/proto/gen/api/v1;apiv1pb";
+
+import "google/api/annotations.proto";
+service RbacService {
+  rpc GetCurrentPermissionContext(GetCurrentPermissionContextRequest) returns (GetCurrentPermissionContextResponse) {
+    option (google.api.http) = {get: "/api/v1/rbac/current-permission-context"};
+  }
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
+    option (google.api.http) = {get: "/api/v1/rbac/roles"};
+  }
+  rpc UpsertRole(UpsertRoleRequest) returns (UpsertRoleResponse) {
+    option (google.api.http) = {post: "/api/v1/rbac/roles" body: "*"};
+  }
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse) {
+    option (google.api.http) = {delete: "/api/v1/rbac/roles/{id}"};
+  }
+  rpc GetUserAccess(GetUserAccessRequest) returns (GetUserAccessResponse) {
+    option (google.api.http) = {get: "/api/v1/rbac/users/{user_id}/access"};
+  }
+  rpc UpdateUserAccess(UpdateUserAccessRequest) returns (UpdateUserAccessResponse) {
+    option (google.api.http) = {put: "/api/v1/rbac/users/{user_id}/access" body: "*"};
+  }
+}
+message Role { int64 id = 1; string code = 2; string name = 3; repeated string permissions = 4; }
+message GetCurrentPermissionContextRequest {}
+message GetCurrentPermissionContextResponse { int64 user_id = 1; repeated string permissions = 2; }
+message ListRolesRequest {}
+message ListRolesResponse { repeated Role roles = 1; }
+message UpsertRoleRequest { Role role = 1; }
+message UpsertRoleResponse { Role role = 1; }
+message DeleteRoleRequest { int64 id = 1; }
+message DeleteRoleResponse {}
+message GetUserAccessRequest { int64 user_id = 1; }
+message GetUserAccessResponse { repeated int64 role_ids = 1; }
+message UpdateUserAccessRequest { int64 user_id = 1; repeated int64 role_ids = 2; }
+message UpdateUserAccessResponse { repeated int64 role_ids = 1; }

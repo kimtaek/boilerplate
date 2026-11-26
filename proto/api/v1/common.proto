@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package boilerplate.api.v1;
+
+option go_package = "boilerplate/proto/gen/api/v1;apiv1pb";
+
+message Metadata {
+  int32 total_page = 1;
+  int32 total_item = 2;
+  int32 current_page = 3;
+  int32 per_page = 4;
+}
+enum UserStatus {
+  USER_STATUS_UNSPECIFIED = 0;
+  USER_STATUS_ACTIVE = 1;
+  USER_STATUS_DISABLED = 2;
+}

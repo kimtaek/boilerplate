@@ -1,0 +1,10 @@
+{
+  "driver": "sqlite",
+  "dsn": "data/boilerplate.sqlite",
+  "addr": "127.0.0.1",
+  "port": 8080,
+  "mode": "dev",
+  "jwt_secret": "CHANGE_ME_TO_A_RANDOM_SECRET_AT_LEAST_32_BYTES",
+  "data": "data/files",
+  "frontend_dir": "web/dist"
+}

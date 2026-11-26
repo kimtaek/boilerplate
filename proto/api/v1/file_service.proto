@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package boilerplate.api.v1;
+
+option go_package = "boilerplate/proto/gen/api/v1;apiv1pb";
+
+import "google/api/annotations.proto";
+service FileService {
+  rpc CreateFile(CreateFileRequest) returns (CreateFileResponse) {
+    option (google.api.http) = {post: "/api/v1/files" body: "*"};
+  }
+  rpc GetFile(GetFileRequest) returns (GetFileResponse) {
+    option (google.api.http) = {get: "/api/v1/files/{id}"};
+  }
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse) {
+    option (google.api.http) = {delete: "/api/v1/files/{id}"};
+  }
+}
+message File { int64 id = 1; string name = 2; int64 size = 3; int64 created_ts = 4; }
+message CreateFileRequest { string name = 1; bytes data = 2; }
+message CreateFileResponse { File file = 1; }
+message GetFileRequest { int64 id = 1; }
+// data carries the original bytes; REST encodes bytes as base64.
+message GetFileResponse { File file = 1; bytes data = 2; }
+message DeleteFileRequest { int64 id = 1; }
+message DeleteFileResponse {}

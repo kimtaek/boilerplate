@@ -1,0 +1,10 @@
+.cache/
+.tools/
+build/
+data/
+*.log
+.env
+config.json
+dist/
+node_modules/
+.DS_Store

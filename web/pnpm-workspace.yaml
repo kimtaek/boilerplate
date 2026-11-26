@@ -1,0 +1,5 @@
+# pnpm >= 11 replaces onlyBuiltDependencies with allowBuilds.
+# Only the Vite binary installer and generated-protocol runtime are trusted.
+allowBuilds:
+  "esbuild@0.25.12": true
+  "protobufjs@7.5.4": true

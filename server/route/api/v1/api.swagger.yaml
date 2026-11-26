@@ -1,0 +1,611 @@
+swagger: "2.0"
+info:
+  title: api/v1/common.proto
+  version: version not set
+tags:
+  - name: UserService
+  - name: AuthService
+  - name: FileService
+  - name: RbacService
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: AuthService_SignIn
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1SignInResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1SignInRequest'
+      tags:
+        - AuthService
+  /api/v1/auth/logout:
+    post:
+      operationId: AuthService_SignOut
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1SignOutResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1SignOutRequest'
+      tags:
+        - AuthService
+  /api/v1/auth/register:
+    post:
+      operationId: AuthService_Register
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1RegisterResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1RegisterRequest'
+      tags:
+        - AuthService
+  /api/v1/auth/status:
+    get:
+      operationId: AuthService_GetAuthStatus
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1GetAuthStatusResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      tags:
+        - AuthService
+  /api/v1/files:
+    post:
+      operationId: FileService_CreateFile
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1CreateFileResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1CreateFileRequest'
+      tags:
+        - FileService
+  /api/v1/files/{id}:
+    get:
+      operationId: FileService_GetFile
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1GetFileResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - FileService
+    delete:
+      operationId: FileService_DeleteFile
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1DeleteFileResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - FileService
+  /api/v1/rbac/current-permission-context:
+    get:
+      operationId: RbacService_GetCurrentPermissionContext
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1GetCurrentPermissionContextResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      tags:
+        - RbacService
+  /api/v1/rbac/roles:
+    get:
+      operationId: RbacService_ListRoles
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ListRolesResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      tags:
+        - RbacService
+    post:
+      operationId: RbacService_UpsertRole
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1UpsertRoleResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1UpsertRoleRequest'
+      tags:
+        - RbacService
+  /api/v1/rbac/roles/{id}:
+    delete:
+      operationId: RbacService_DeleteRole
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1DeleteRoleResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - RbacService
+  /api/v1/rbac/users/{userId}/access:
+    get:
+      operationId: RbacService_GetUserAccess
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1GetUserAccessResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - RbacService
+    put:
+      operationId: RbacService_UpdateUserAccess
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1UpdateUserAccessResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          type: string
+          format: int64
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/RbacServiceUpdateUserAccessBody'
+      tags:
+        - RbacService
+  /api/v1/users:
+    get:
+      operationId: UserService_ListUsers
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ListUsersResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: page
+          in: query
+          required: false
+          type: integer
+          format: int32
+        - name: limit
+          in: query
+          required: false
+          type: integer
+          format: int32
+      tags:
+        - UserService
+    post:
+      operationId: UserService_CreateUser
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1CreateUserResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1CreateUserRequest'
+      tags:
+        - UserService
+  /api/v1/users/{id}:
+    get:
+      operationId: UserService_GetUser
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1GetUserResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - UserService
+    delete:
+      operationId: UserService_DeleteUser
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1DeleteUserResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+      tags:
+        - UserService
+    patch:
+      operationId: UserService_UpdateUser
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1UpdateUserResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          format: int64
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/UserServiceUpdateUserBody'
+      tags:
+        - UserService
+definitions:
+  RbacServiceUpdateUserAccessBody:
+    type: object
+    properties:
+      roleIds:
+        type: array
+        items:
+          type: string
+          format: int64
+  UserServiceUpdateUserBody:
+    type: object
+    properties:
+      username:
+        type: string
+      status:
+        $ref: '#/definitions/v1UserStatus'
+  protobufAny:
+    type: object
+    properties:
+      '@type':
+        type: string
+    additionalProperties: {}
+  rpcStatus:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      details:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/protobufAny'
+  v1CreateFileRequest:
+    type: object
+    properties:
+      name:
+        type: string
+      data:
+        type: string
+        format: byte
+  v1CreateFileResponse:
+    type: object
+    properties:
+      file:
+        $ref: '#/definitions/v1File'
+  v1CreateUserRequest:
+    type: object
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+  v1CreateUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+  v1DeleteFileResponse:
+    type: object
+  v1DeleteRoleResponse:
+    type: object
+  v1DeleteUserResponse:
+    type: object
+  v1File:
+    type: object
+    properties:
+      id:
+        type: string
+        format: int64
+      name:
+        type: string
+      size:
+        type: string
+        format: int64
+      createdTs:
+        type: string
+        format: int64
+  v1GetAuthStatusResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+  v1GetCurrentPermissionContextResponse:
+    type: object
+    properties:
+      userId:
+        type: string
+        format: int64
+      permissions:
+        type: array
+        items:
+          type: string
+  v1GetFileResponse:
+    type: object
+    properties:
+      file:
+        $ref: '#/definitions/v1File'
+      data:
+        type: string
+        format: byte
+    description: data carries the original bytes; REST encodes bytes as base64.
+  v1GetUserAccessResponse:
+    type: object
+    properties:
+      roleIds:
+        type: array
+        items:
+          type: string
+          format: int64
+  v1GetUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+  v1ListRolesResponse:
+    type: object
+    properties:
+      roles:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v1Role'
+  v1ListUsersResponse:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v1User'
+      meta:
+        $ref: '#/definitions/v1Metadata'
+  v1Metadata:
+    type: object
+    properties:
+      totalPage:
+        type: integer
+        format: int32
+      totalItem:
+        type: integer
+        format: int32
+      currentPage:
+        type: integer
+        format: int32
+      perPage:
+        type: integer
+        format: int32
+  v1RegisterRequest:
+    type: object
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+  v1RegisterResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+  v1Role:
+    type: object
+    properties:
+      id:
+        type: string
+        format: int64
+      code:
+        type: string
+      name:
+        type: string
+      permissions:
+        type: array
+        items:
+          type: string
+  v1SignInRequest:
+    type: object
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+  v1SignInResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+      token:
+        type: string
+  v1SignOutRequest:
+    type: object
+  v1SignOutResponse:
+    type: object
+  v1UpdateUserAccessResponse:
+    type: object
+    properties:
+      roleIds:
+        type: array
+        items:
+          type: string
+          format: int64
+  v1UpdateUserResponse:
+    type: object
+    properties:
+      user:
+        $ref: '#/definitions/v1User'
+  v1UpsertRoleRequest:
+    type: object
+    properties:
+      role:
+        $ref: '#/definitions/v1Role'
+  v1UpsertRoleResponse:
+    type: object
+    properties:
+      role:
+        $ref: '#/definitions/v1Role'
+  v1User:
+    type: object
+    properties:
+      id:
+        type: string
+        format: int64
+      email:
+        type: string
+      username:
+        type: string
+      status:
+        $ref: '#/definitions/v1UserStatus'
+      createdTs:
+        type: string
+        format: int64
+      updatedTs:
+        type: string
+        format: int64
+  v1UserStatus:
+    type: string
+    enum:
+      - USER_STATUS_UNSPECIFIED
+      - USER_STATUS_ACTIVE
+      - USER_STATUS_DISABLED
+    default: USER_STATUS_UNSPECIFIED

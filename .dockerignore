@@ -1,0 +1,9 @@
+.git
+.cache
+.tools
+build
+data
+node_modules
+web
+config.json
+.env

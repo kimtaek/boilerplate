@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package boilerplate.api.v1;
+
+option go_package = "boilerplate/proto/gen/api/v1;apiv1pb";
+
+import "api/v1/user_service.proto";
+import "google/api/annotations.proto";
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse) {
+    option (google.api.http) = {post: "/api/v1/auth/register" body: "*"};
+  }
+  rpc SignIn(SignInRequest) returns (SignInResponse) {
+    option (google.api.http) = {post: "/api/v1/auth/login" body: "*"};
+  }
+  rpc SignOut(SignOutRequest) returns (SignOutResponse) {
+    option (google.api.http) = {post: "/api/v1/auth/logout" body: "*"};
+  }
+  rpc GetAuthStatus(GetAuthStatusRequest) returns (GetAuthStatusResponse) {
+    option (google.api.http) = {get: "/api/v1/auth/status"};
+  }
+}
+message RegisterRequest { string email = 1; string password = 2; string username = 3; }
+message RegisterResponse { User user = 1; }
+message SignInRequest { string email = 1; string password = 2; }
+message SignInResponse { User user = 1; string token = 2; }
+message SignOutRequest {}
+message SignOutResponse {}
+message GetAuthStatusRequest {}
+message GetAuthStatusResponse { User user = 1; }

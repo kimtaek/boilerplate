@@ -1,0 +1,11 @@
+# Run: . ./scripts/env.sh; air -c .air/config.toml
+root = "."
+tmp_dir = ".cache/air"
+[build]
+cmd = "go build -o .cache/air/boilerplate ./bin"
+bin = ".cache/air/boilerplate"
+include_ext = ["go"]
+exclude_dir = [".git", ".cache", ".tools", "data", "web"]
+stop_on_error = true
+send_interrupt = true
+kill_delay = "2s"

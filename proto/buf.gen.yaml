@@ -1,0 +1,17 @@
+version: v1
+plugins:
+  - plugin: go
+    out: gen
+    opt: paths=source_relative
+  - plugin: go-grpc
+    out: gen
+    opt: paths=source_relative
+  - plugin: grpc-gateway
+    out: gen
+    opt: paths=source_relative
+  - plugin: openapiv2
+    out: ../server/route/api/v1
+    opt: output_format=yaml,allow_merge=true,merge_file_name=api
+  - plugin: ts_proto
+    out: ../web/src/types/proto
+    opt: env=browser,useOptionals=messages,outputServices=generic-definitions,outputJsonMethods=false,useExactTypes=false,esModuleInterop=true,stringEnums=true

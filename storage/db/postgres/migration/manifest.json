@@ -1,0 +1,9 @@
+[
+  {
+    "id": "001_initial",
+    "forward": "001_initial.sql",
+    "rollback": "001_initial.rollback.sql",
+    "checksum": "d4d14b45d494817209260bed42dccb31cff2e96e023868268abe9e28ad66d590",
+    "rollback_checksum": "c952d551843a769cd6c97d74b6c6d698b9fe498c2f9460162388963949eb0b1b"
+  }
+]
